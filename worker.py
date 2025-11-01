@@ -2,7 +2,7 @@ from temporalio.client import Client
 from temporalio.worker import Worker
 import asyncio
 
-from activities.read_file import read_json
+from activities.read_file import read_json, send_kafka
 from workflow import SendFileToKafka
 
 async def main():
@@ -16,7 +16,7 @@ async def main():
         client,
         task_queue="send-file-kafka",
         workflows=[SendFileToKafka],
-        activities=[read_json]
+        activities=[read_json, send_kafka]
     )
 
     await worker.run()
